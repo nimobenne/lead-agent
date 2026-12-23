@@ -1,0 +1,69 @@
+{
+  "source": "scripted_sample",
+  "notice": "Hand-written scripted sample, not model output. Token usage is not measured.",
+  "company_id": "c02",
+  "replies": [
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "search",
+          "name": "search_pages",
+          "input": {
+            "query": ""
+          }
+        }
+      ],
+      "stop_reason": "tool_use",
+      "input_tokens": null,
+      "output_tokens": null
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "read-0",
+          "name": "read_page",
+          "input": {
+            "page_id": "c02/page-1"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "contact",
+          "name": "check_past_contact",
+          "input": {}
+        }
+      ],
+      "stop_reason": "tool_use",
+      "input_tokens": null,
+      "output_tokens": null
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "decision",
+          "name": "submit_decision",
+          "input": {
+            "decision": "not_fit",
+            "rules": [
+              "R3"
+            ],
+            "language": "de",
+            "reason": "Es werden nur leere Koffer verkauft.",
+            "evidence": [
+              {
+                "page_id": "c02/page-1",
+                "quote": "Wir verkaufen ausschließlich leere Koffer, keine Computer."
+              }
+            ]
+          }
+        }
+      ],
+      "stop_reason": "tool_use",
+      "input_tokens": null,
+      "output_tokens": null
+    }
+  ]
+}

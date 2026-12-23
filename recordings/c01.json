@@ -1,0 +1,97 @@
+{
+  "source": "scripted_sample",
+  "notice": "Hand-written scripted sample, not model output. Token usage is not measured.",
+  "company_id": "c01",
+  "replies": [
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "search",
+          "name": "search_pages",
+          "input": {
+            "query": ""
+          }
+        }
+      ],
+      "stop_reason": "tool_use",
+      "input_tokens": null,
+      "output_tokens": null
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "read-0",
+          "name": "read_page",
+          "input": {
+            "page_id": "c01/page-1"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "read-1",
+          "name": "read_page",
+          "input": {
+            "page_id": "c01/page-2"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "contact",
+          "name": "check_past_contact",
+          "input": {}
+        }
+      ],
+      "stop_reason": "tool_use",
+      "input_tokens": null,
+      "output_tokens": null
+    },
+    {
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "decision",
+          "name": "submit_decision",
+          "input": {
+            "decision": "fit",
+            "rules": [
+              "R1",
+              "R2",
+              "R3",
+              "R4",
+              "R5"
+            ],
+            "language": "nl",
+            "reason": "Zakelijke wederverkoper van robuuste computers in Nederland met duidelijk partnercontact.",
+            "evidence": [
+              {
+                "page_id": "c01/page-1",
+                "quote": "Wij leveren in Nederland aan zakelijke klanten."
+              },
+              {
+                "page_id": "c01/page-1",
+                "quote": "Als wederverkoper leveren wij computers van andere fabrikanten."
+              },
+              {
+                "page_id": "c01/page-2",
+                "quote": "Wij verkopen robuuste laptops en draagbare computerkits voor inspectieteams."
+              },
+              {
+                "page_id": "c01/page-2",
+                "quote": "Voor partners: veldrivet@example.com. Schrijf ons in het Nederlands."
+              },
+              {
+                "page_id": "c01/past-contact",
+                "quote": "No past contact is recorded. No opt-out is recorded."
+              }
+            ]
+          }
+        }
+      ],
+      "stop_reason": "tool_use",
+      "input_tokens": null,
+      "output_tokens": null
+    }
+  ]
+}
