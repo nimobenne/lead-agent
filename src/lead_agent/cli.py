@@ -25,10 +25,44 @@ def main() -> int:
         sub.add_argument("--timeout", type=float, default=60)
     commands.add_parser("demo")
     commands.add_parser("review")
+    evaluation = commands.add_parser("eval")
+    evaluation.add_argument("--rules-only", action="store_true")
+    evaluation.add_argument("--name")
+    evaluation.add_argument("--max-dollars", type=float, default=1.0)
+    evaluation.add_argument("--results-dir", type=Path, default=Path("results"))
     args = parser.parse_args()
     try:
         if args.command == "review":
             review(args.output_dir / "drafts")
+            return 0
+        if args.command == "eval":
+            from lead_agent.evaluation import evaluate
+
+            if not args.rules_only:
+                LiveClient()  # Fail before creating a spend ledger when no key is available.
+            name = args.name or ("baseline" if args.rules_only else "live")
+            result = evaluate(
+                Path.cwd(),
+                args.results_dir,
+                name,
+                rules_only=args.rules_only,
+                max_dollars=args.max_dollars,
+            )
+            for method in ("baseline", "agent"):
+                metrics = result[f"{method}_metrics"]
+                if metrics["count"]:
+                    print(
+                        f"{method}: {metrics['correct']}/{metrics['count']} correct; "
+                        f"wrong yes {metrics['wrong_yes']}; wrong no {metrics['wrong_no']}; "
+                        f"needs_human {metrics['needs_human']}; "
+                        f"${metrics['cost_dollars']:.6f}"
+                    )
+                else:
+                    print("agent run pending")
+            print(
+                f"Results: {args.results_dir / (name + '.json')} and "
+                f"{args.results_dir / (name + '.md')}"
+            )
             return 0
         corpus = Corpus(Path.cwd())
         if args.command == "demo":
@@ -36,6 +70,8 @@ def main() -> int:
                 sample = RecordedClient.from_file(Path("recordings") / f"{cid}.json")
                 path = args.output_dir / "traces" / f"{cid}-{uuid.uuid4().hex}.json"
                 result = run(corpus, cid, sample, path)
+                if result["stop_reason"] != "submitted":
+                    raise ValueError(f"Demo recording {cid} stopped: {result['stop_reason']}")
                 print(
                     f"{cid} {result['company']}: {result['decision']['decision']} "
                     f"({result['source']}, ${result['cost_dollars']:.6f})"

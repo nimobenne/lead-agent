@@ -248,3 +248,13 @@ def test_live_client_serializes_responses_and_accounts_cached_usage(monkeypatch)
         response["cached_input_tokens"],
     ) == __import__("decimal").Decimal("0.000105")
     assert live.sdk.max_retries == 0
+
+
+def test_demo_exits_with_error_when_a_recording_is_incomplete(tmp_path, monkeypatch):
+    from lead_agent.cli import main
+
+    monkeypatch.setattr("sys.argv", ["lead-agent", "--output-dir", str(tmp_path), "demo"])
+    monkeypatch.setattr(RecordedClient, "from_file", lambda path: RecordedClient([]))
+    with pytest.raises(SystemExit) as exit_info:
+        main()
+    assert exit_info.value.code == 1

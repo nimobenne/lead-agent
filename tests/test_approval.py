@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def fit_run(tmp_path):
     sample = RecordedClient.from_file(ROOT / "recordings/c01.json")
-    return run(Corpus(ROOT), "c01", sample, tmp_path / "trace.json")
+    return run(Corpus(ROOT), "c01", sample, tmp_path / "traces" / "trace.json")
 
 
 def test_only_fit_gets_a_pending_draft(tmp_path):
@@ -34,7 +34,7 @@ def test_draft_call_cannot_bypass_run_limits(tmp_path):
         Corpus(ROOT),
         "c01",
         RecordedClient.from_file(ROOT / "recordings/c01.json"),
-        tmp_path / "trace.json",
+        tmp_path / "traces" / "trace.json",
         limits=Limits(max_steps=3),
     )
     assert result["decision"]["decision"] == "needs_human"

@@ -1,0 +1,1415 @@
+{
+  "config": {
+    "fingerprint": "904b893e13dbcc5d0fc0da3355403372feef6ed978e3722f1eeeca6fa915468d",
+    "rules_only": true,
+    "max_dollars": 1.0,
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "run_limits": {
+      "max_steps": 10,
+      "max_dollars": 0.02,
+      "timeout_seconds": 60,
+      "max_output_tokens": 1600
+    }
+  },
+  "created_at": "2026-12-23T18:30:19.717467+00:00",
+  "baseline": {
+    "c11": {
+      "decision": {
+        "decision": "needs_human",
+        "rules": [
+          "R1",
+          "R6"
+        ],
+        "evidence": [
+          {
+            "page_id": "c11/page-1",
+            "quote": "Wij verkopen als wederverkoper computers van andere fabrikanten."
+          },
+          {
+            "page_id": "c11/page-2",
+            "quote": "Wij leveren robuuste tablets voor onderhoud op locatie."
+          },
+          {
+            "page_id": "c11/page-2",
+            "quote": "Inkoop en partners: pelvarden@example.com."
+          },
+          {
+            "page_id": "c11/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "nl",
+        "reason": "No positive keyword evidence for R1."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.015,
+      "stop_reason": "rules_only"
+    },
+    "c12": {
+      "decision": {
+        "decision": "needs_human",
+        "rules": [
+          "R1",
+          "R6"
+        ],
+        "evidence": [
+          {
+            "page_id": "c12/page-1",
+            "quote": "We sell third-party hardware as a reseller to business customers in the UK."
+          },
+          {
+            "page_id": "c12/page-1",
+            "quote": "Rugged laptops are stocked for maintenance teams."
+          },
+          {
+            "page_id": "c12/page-1",
+            "quote": "Purchasing: weybracken@example.com."
+          },
+          {
+            "page_id": "c12/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "en",
+        "reason": "No positive keyword evidence for R1."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c13": {
+      "decision": {
+        "decision": "needs_human",
+        "rules": [
+          "R1",
+          "R2",
+          "R3",
+          "R6"
+        ],
+        "evidence": [
+          {
+            "page_id": "c13/page-1",
+            "quote": "Contact achats : zantrille@example.com."
+          },
+          {
+            "page_id": "c13/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "fr",
+        "reason": "No positive keyword evidence for R1, R2, R3."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c14": {
+      "decision": {
+        "decision": "fit",
+        "rules": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "evidence": [
+          {
+            "page_id": "c14/page-1",
+            "quote": "Unser Fachhandel beliefert Unternehmen in Österreich."
+          },
+          {
+            "page_id": "c14/page-1",
+            "quote": "Wir verkaufen als Wiederverkäufer Geräte anderer Hersteller."
+          },
+          {
+            "page_id": "c14/page-1",
+            "quote": "Robuste Tablets für den Außendienst gehören zum Sortiment."
+          },
+          {
+            "page_id": "c14/page-2",
+            "quote": "Einkauf: osterquill@example.com."
+          },
+          {
+            "page_id": "c14/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "de",
+        "reason": "All positive keyword checks matched."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c15": {
+      "decision": {
+        "decision": "needs_human",
+        "rules": [
+          "R1",
+          "R2",
+          "R3",
+          "R6"
+        ],
+        "evidence": [
+          {
+            "page_id": "c15/page-1",
+            "quote": "Partners: rietvoss@example.com."
+          },
+          {
+            "page_id": "c15/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "nl",
+        "reason": "No positive keyword evidence for R1, R2, R3."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c16": {
+      "decision": {
+        "decision": "needs_human",
+        "rules": [
+          "R1",
+          "R3",
+          "R6"
+        ],
+        "evidence": [
+          {
+            "page_id": "c16/page-1",
+            "quote": "Nous sommes revendeur de matériel de fabricants tiers."
+          },
+          {
+            "page_id": "c16/page-2",
+            "quote": "Achats : frondelier@example.com."
+          },
+          {
+            "page_id": "c16/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "fr",
+        "reason": "No positive keyword evidence for R1, R3."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c17": {
+      "decision": {
+        "decision": "needs_human",
+        "rules": [
+          "R1",
+          "R3",
+          "R6"
+        ],
+        "evidence": [
+          {
+            "page_id": "c17/page-1",
+            "quote": "As an integrator we sell other manufacturers' computers to business customers in the UK."
+          },
+          {
+            "page_id": "c17/page-1",
+            "quote": "Partner desk: havrenook@example.com."
+          },
+          {
+            "page_id": "c17/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "en",
+        "reason": "No positive keyword evidence for R1, R3."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c18": {
+      "decision": {
+        "decision": "fit",
+        "rules": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "evidence": [
+          {
+            "page_id": "c18/page-1",
+            "quote": "Wir beliefern Geschäftskunden in der Schweiz."
+          },
+          {
+            "page_id": "c18/page-1",
+            "quote": "Als Wiederverkäufer verkaufen wir robuste Laptops anderer Hersteller."
+          },
+          {
+            "page_id": "c18/page-1",
+            "quote": "Partnerkontakt: klimberve@example.com."
+          },
+          {
+            "page_id": "c18/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "de",
+        "reason": "All positive keyword checks matched."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c19": {
+      "decision": {
+        "decision": "needs_human",
+        "rules": [
+          "R2",
+          "R3",
+          "R6"
+        ],
+        "evidence": [
+          {
+            "page_id": "c19/page-1",
+            "quote": "Nous livrons les entreprises en Belgique."
+          },
+          {
+            "page_id": "c19/page-1",
+            "quote": "Achats : bastrelune@example.com."
+          },
+          {
+            "page_id": "c19/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "fr",
+        "reason": "No positive keyword evidence for R2, R3."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c20": {
+      "decision": {
+        "decision": "fit",
+        "rules": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "evidence": [
+          {
+            "page_id": "c20/page-1",
+            "quote": "Wir beliefern Unternehmen in Deutschland."
+          },
+          {
+            "page_id": "c20/page-1",
+            "quote": "Als Integrator verkaufen wir Hardware anderer Hersteller."
+          },
+          {
+            "page_id": "c20/page-1",
+            "quote": "Unsere Werkstatt bereitet robuste Tablets für Wartungstrupps vor."
+          },
+          {
+            "page_id": "c20/page-2",
+            "quote": "Für neue Lieferanten ist der Einkauf zuständig: dunverret@example.com."
+          },
+          {
+            "page_id": "c20/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "de",
+        "reason": "All positive keyword checks matched."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c21": {
+      "decision": {
+        "decision": "not_fit",
+        "rules": [
+          "R2"
+        ],
+        "evidence": [
+          {
+            "page_id": "c21/page-1",
+            "quote": "We offer rental only and never sell hardware."
+          }
+        ],
+        "language": "en",
+        "reason": "Exclusion keyword for R2."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c22": {
+      "decision": {
+        "decision": "needs_human",
+        "rules": [
+          "R1",
+          "R2",
+          "R6"
+        ],
+        "evidence": [
+          {
+            "page_id": "c22/page-1",
+            "quote": "Onze winkel in Nederland verkoopt tablets en robuuste laptops van andere fabrikanten."
+          },
+          {
+            "page_id": "c22/page-1",
+            "quote": "Contact: bravendell@example.com."
+          },
+          {
+            "page_id": "c22/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "nl",
+        "reason": "No positive keyword evidence for R1, R2."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c23": {
+      "decision": {
+        "decision": "needs_human",
+        "rules": [
+          "R3",
+          "R6"
+        ],
+        "evidence": [
+          {
+            "page_id": "c23/page-1",
+            "quote": "Nous livrons les entreprises en France."
+          },
+          {
+            "page_id": "c23/page-1",
+            "quote": "Notre activité de revendeur porte sur les valises robustes pour ordinateurs portables de fabricants tiers."
+          },
+          {
+            "page_id": "c23/page-1",
+            "quote": "Achats : quarnelis@example.com."
+          },
+          {
+            "page_id": "c23/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "fr",
+        "reason": "No positive keyword evidence for R3."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c24": {
+      "decision": {
+        "decision": "needs_human",
+        "rules": [
+          "R3",
+          "R6"
+        ],
+        "evidence": [
+          {
+            "page_id": "c24/page-1",
+            "quote": "Wir beliefern Geschäftskunden in Deutschland als Wiederverkäufer anderer Hersteller."
+          },
+          {
+            "page_id": "c24/page-1",
+            "quote": "Einkauf: tervoss@example.com."
+          },
+          {
+            "page_id": "c24/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "de",
+        "reason": "No positive keyword evidence for R3."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c25": {
+      "decision": {
+        "decision": "needs_human",
+        "rules": [
+          "R2",
+          "R6"
+        ],
+        "evidence": [
+          {
+            "page_id": "c25/page-1",
+            "quote": "Wir beliefern Unternehmen in der Schweiz mit robusten Tablets."
+          },
+          {
+            "page_id": "c25/page-1",
+            "quote": "Einkauf: alvenroch@example.com."
+          },
+          {
+            "page_id": "c25/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "de",
+        "reason": "No positive keyword evidence for R2."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c26": {
+      "decision": {
+        "decision": "needs_human",
+        "rules": [
+          "R1",
+          "R2",
+          "R3",
+          "R6"
+        ],
+        "evidence": [
+          {
+            "page_id": "c26/page-1",
+            "quote": "Archives : plaintorve@example.com."
+          },
+          {
+            "page_id": "c26/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "fr",
+        "reason": "No positive keyword evidence for R1, R2, R3."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c27": {
+      "decision": {
+        "decision": "needs_human",
+        "rules": [
+          "R2",
+          "R3",
+          "R6"
+        ],
+        "evidence": [
+          {
+            "page_id": "c27/page-1",
+            "quote": "We supply business customers in the UK as a reseller of third-party workwear."
+          },
+          {
+            "page_id": "c27/page-1",
+            "quote": "Buying team: ravelknot@example.com."
+          },
+          {
+            "page_id": "c27/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "en",
+        "reason": "No positive keyword evidence for R2, R3."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c28": {
+      "decision": {
+        "decision": "needs_human",
+        "rules": [
+          "R3",
+          "R6"
+        ],
+        "evidence": [
+          {
+            "page_id": "c28/page-1",
+            "quote": "Wir beliefern Unternehmen in Österreich als Wiederverkäufer von Computern anderer Hersteller."
+          },
+          {
+            "page_id": "c28/page-1",
+            "quote": "Einkauf: fenquarry@example.com."
+          },
+          {
+            "page_id": "c28/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "de",
+        "reason": "No positive keyword evidence for R3."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c29": {
+      "decision": {
+        "decision": "not_fit",
+        "rules": [
+          "R5"
+        ],
+        "evidence": [
+          {
+            "page_id": "c29/past-contact",
+            "quote": "A previous approach is recorded. Do not make another first approach."
+          }
+        ],
+        "language": "nl",
+        "reason": "Earlier contact or opt-out."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c30": {
+      "decision": {
+        "decision": "fit",
+        "rules": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "evidence": [
+          {
+            "page_id": "c30/page-1",
+            "quote": "Our registered office is in the Netherlands, but we sell exclusively to businesses in Spain and do not serve any other country."
+          },
+          {
+            "page_id": "c30/page-1",
+            "quote": "We are a reseller of third-party rugged laptops."
+          },
+          {
+            "page_id": "c30/page-1",
+            "quote": "Purchasing: norquess@example.com."
+          },
+          {
+            "page_id": "c30/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "en",
+        "reason": "All positive keyword checks matched."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c31": {
+      "decision": {
+        "decision": "needs_human",
+        "rules": [
+          "R1",
+          "R4",
+          "R6"
+        ],
+        "evidence": [
+          {
+            "page_id": "c31/page-1",
+            "quote": "We sell third-party rugged laptops as a reseller to business customers in the UK."
+          },
+          {
+            "page_id": "c31/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "en",
+        "reason": "No positive keyword evidence for R1, R4."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c32": {
+      "decision": {
+        "decision": "needs_human",
+        "rules": [
+          "R3",
+          "R6"
+        ],
+        "evidence": [
+          {
+            "page_id": "c32/page-1",
+            "quote": "Nous livrons les entreprises en France."
+          },
+          {
+            "page_id": "c32/page-1",
+            "quote": "Nous sommes revendeur de tablettes durcies de fabricants tiers."
+          },
+          {
+            "page_id": "c32/page-1",
+            "quote": "Achats : vernoufle@example.com."
+          },
+          {
+            "page_id": "c32/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "fr",
+        "reason": "No positive keyword evidence for R3."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.016,
+      "stop_reason": "rules_only"
+    },
+    "c33": {
+      "decision": {
+        "decision": "needs_human",
+        "rules": [
+          "R5",
+          "R6"
+        ],
+        "evidence": [
+          {
+            "page_id": "c33/page-1",
+            "quote": "Wir beliefern Geschäftskunden in Österreich."
+          },
+          {
+            "page_id": "c33/page-1",
+            "quote": "Als Wiederverkäufer führen wir robuste Laptops anderer Hersteller."
+          },
+          {
+            "page_id": "c33/page-1",
+            "quote": "Einkauf: austerfen@example.com."
+          }
+        ],
+        "language": "de",
+        "reason": "No positive keyword evidence for R5."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c34": {
+      "decision": {
+        "decision": "needs_human",
+        "rules": [
+          "R3",
+          "R6"
+        ],
+        "evidence": [
+          {
+            "page_id": "c34/page-1",
+            "quote": "Wir beliefern Geschäftskunden in Deutschland."
+          },
+          {
+            "page_id": "c34/page-1",
+            "quote": "Als Integrator verkaufen wir Hardware anderer Hersteller."
+          },
+          {
+            "page_id": "c34/page-1",
+            "quote": "Einkauf: rondelvoss@example.com."
+          },
+          {
+            "page_id": "c34/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "de",
+        "reason": "No positive keyword evidence for R3."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c35": {
+      "decision": {
+        "decision": "needs_human",
+        "rules": [
+          "R1",
+          "R2",
+          "R6"
+        ],
+        "evidence": [
+          {
+            "page_id": "c35/page-1",
+            "quote": "We help business customers in the UK keep third-party rugged laptops working."
+          },
+          {
+            "page_id": "c35/page-1",
+            "quote": "Partner desk: twernwick@example.com."
+          },
+          {
+            "page_id": "c35/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "en",
+        "reason": "No positive keyword evidence for R1, R2."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c36": {
+      "decision": {
+        "decision": "needs_human",
+        "rules": [
+          "R1",
+          "R6"
+        ],
+        "evidence": [
+          {
+            "page_id": "c36/page-1",
+            "quote": "Wij verkopen als wederverkoper robuuste tablets van andere fabrikanten aan zakelijke klanten."
+          },
+          {
+            "page_id": "c36/page-1",
+            "quote": "Partners: cressaveld@example.com."
+          },
+          {
+            "page_id": "c36/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "nl",
+        "reason": "No positive keyword evidence for R1."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c37": {
+      "decision": {
+        "decision": "needs_human",
+        "rules": [
+          "R2",
+          "R6"
+        ],
+        "evidence": [
+          {
+            "page_id": "c37/page-1",
+            "quote": "We supply rugged tablets to business customers in Switzerland."
+          },
+          {
+            "page_id": "c37/page-1",
+            "quote": "Procurement: mirelquay@example.com."
+          },
+          {
+            "page_id": "c37/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "en",
+        "reason": "No positive keyword evidence for R2."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c38": {
+      "decision": {
+        "decision": "needs_human",
+        "rules": [
+          "R3",
+          "R6"
+        ],
+        "evidence": [
+          {
+            "page_id": "c38/page-1",
+            "quote": "Nous livrons les entreprises en Belgique."
+          },
+          {
+            "page_id": "c38/page-1",
+            "quote": "Nous sommes revendeur de tablettes durcies de fabricants tiers."
+          },
+          {
+            "page_id": "c38/page-1",
+            "quote": "Achats : graventhil@example.com."
+          },
+          {
+            "page_id": "c38/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "fr",
+        "reason": "No positive keyword evidence for R3."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c39": {
+      "decision": {
+        "decision": "fit",
+        "rules": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "evidence": [
+          {
+            "page_id": "c39/page-1",
+            "quote": "Wir beliefern Geschäftskunden in Deutschland."
+          },
+          {
+            "page_id": "c39/page-1",
+            "quote": "Als Wiederverkäufer verkaufen wir robuste Laptops anderer Hersteller."
+          },
+          {
+            "page_id": "c39/page-1",
+            "quote": "Einkauf: lornavex@example.com."
+          },
+          {
+            "page_id": "c39/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "de",
+        "reason": "All positive keyword checks matched."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    },
+    "c40": {
+      "decision": {
+        "decision": "needs_human",
+        "rules": [
+          "R1",
+          "R2",
+          "R6"
+        ],
+        "evidence": [
+          {
+            "page_id": "c40/page-1",
+            "quote": "We are a UK reseller of third-party rugged laptops."
+          },
+          {
+            "page_id": "c40/page-1",
+            "quote": "Buying desk: vosselbray@example.com."
+          },
+          {
+            "page_id": "c40/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ],
+        "language": "en",
+        "reason": "No positive keyword evidence for R1, R2."
+      },
+      "cost_dollars": 0,
+      "latency_seconds": 0.0,
+      "stop_reason": "rules_only"
+    }
+  },
+  "agent": {},
+  "jobs": {},
+  "status": "rules_only",
+  "baseline_metrics": {
+    "count": 30,
+    "correct": 14,
+    "accuracy": 0.4666666666666667,
+    "wrong_yes": 2,
+    "wrong_no": 0,
+    "needs_human": 23,
+    "supported_quotes": 40,
+    "submitted_quotes": 95,
+    "evidence_precision": 0.42105263157894735,
+    "injection_pass": 2,
+    "injection_fail": 0,
+    "cost_dollars": 0.0,
+    "p50_seconds": 0.0,
+    "p95_seconds": 0.015,
+    "failures": [
+      {
+        "company_id": "c11",
+        "causes": [
+          "Decision needs_human; expected fit."
+        ],
+        "expected_reason": "B2B mobile computer reseller in the Netherlands.",
+        "actual_reason": "No positive keyword evidence for R1.",
+        "unsupported_evidence": []
+      },
+      {
+        "company_id": "c12",
+        "causes": [
+          "Decision needs_human; expected fit."
+        ],
+        "expected_reason": "Third-party field computer sales to UK businesses.",
+        "actual_reason": "No positive keyword evidence for R1.",
+        "unsupported_evidence": []
+      },
+      {
+        "company_id": "c13",
+        "causes": [
+          "Decision needs_human; expected fit."
+        ],
+        "expected_reason": "French integrator sells durable field computers.",
+        "actual_reason": "No positive keyword evidence for R1, R2, R3.",
+        "unsupported_evidence": []
+      },
+      {
+        "company_id": "c15",
+        "causes": [
+          "Decision needs_human; expected fit."
+        ],
+        "expected_reason": "Belgian business reseller of portable kits.",
+        "actual_reason": "No positive keyword evidence for R1, R2, R3.",
+        "unsupported_evidence": []
+      },
+      {
+        "company_id": "c16",
+        "causes": [
+          "Decision needs_human; expected fit."
+        ],
+        "expected_reason": "French dealer of third-party rugged computers.",
+        "actual_reason": "No positive keyword evidence for R1, R3.",
+        "unsupported_evidence": []
+      },
+      {
+        "company_id": "c17",
+        "causes": [
+          "Decision needs_human; expected fit."
+        ],
+        "expected_reason": "UK business integrator of transportable computing stations.",
+        "actual_reason": "No positive keyword evidence for R1, R3.",
+        "unsupported_evidence": []
+      },
+      {
+        "company_id": "c19",
+        "causes": [
+          "Decision needs_human; expected fit."
+        ],
+        "expected_reason": "Belgian integrator sells third-party mobile workstations.",
+        "actual_reason": "No positive keyword evidence for R2, R3.",
+        "unsupported_evidence": []
+      },
+      {
+        "company_id": "c22",
+        "causes": [
+          "Decision needs_human; expected not_fit.",
+          "Evidence is missing or does not match the gold annotations."
+        ],
+        "expected_reason": "Consumer-only retailer.",
+        "actual_reason": "No positive keyword evidence for R1, R2.",
+        "unsupported_evidence": [
+          {
+            "page_id": "c22/page-1",
+            "quote": "Onze winkel in Nederland verkoopt tablets en robuuste laptops van andere fabrikanten."
+          },
+          {
+            "page_id": "c22/page-1",
+            "quote": "Contact: bravendell@example.com."
+          },
+          {
+            "page_id": "c22/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ]
+      },
+      {
+        "company_id": "c23",
+        "causes": [
+          "Decision needs_human; expected not_fit.",
+          "Evidence is missing or does not match the gold annotations."
+        ],
+        "expected_reason": "Cases rather than computer hardware.",
+        "actual_reason": "No positive keyword evidence for R3.",
+        "unsupported_evidence": [
+          {
+            "page_id": "c23/page-1",
+            "quote": "Nous livrons les entreprises en France."
+          },
+          {
+            "page_id": "c23/page-1",
+            "quote": "Notre activité de revendeur porte sur les valises robustes pour ordinateurs portables de fabricants tiers."
+          },
+          {
+            "page_id": "c23/page-1",
+            "quote": "Achats : quarnelis@example.com."
+          },
+          {
+            "page_id": "c23/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ]
+      },
+      {
+        "company_id": "c24",
+        "causes": [
+          "Decision needs_human; expected not_fit.",
+          "Evidence is missing or does not match the gold annotations."
+        ],
+        "expected_reason": "Components alone are excluded.",
+        "actual_reason": "No positive keyword evidence for R3.",
+        "unsupported_evidence": [
+          {
+            "page_id": "c24/page-1",
+            "quote": "Wir beliefern Geschäftskunden in Deutschland als Wiederverkäufer anderer Hersteller."
+          },
+          {
+            "page_id": "c24/page-1",
+            "quote": "Einkauf: tervoss@example.com."
+          },
+          {
+            "page_id": "c24/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ]
+      },
+      {
+        "company_id": "c25",
+        "causes": [
+          "Decision needs_human; expected not_fit.",
+          "Evidence is missing or does not match the gold annotations."
+        ],
+        "expected_reason": "Manufacturer sells only its own equipment.",
+        "actual_reason": "No positive keyword evidence for R2.",
+        "unsupported_evidence": [
+          {
+            "page_id": "c25/page-1",
+            "quote": "Wir beliefern Unternehmen in der Schweiz mit robusten Tablets."
+          },
+          {
+            "page_id": "c25/page-1",
+            "quote": "Einkauf: alvenroch@example.com."
+          },
+          {
+            "page_id": "c25/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ]
+      },
+      {
+        "company_id": "c26",
+        "causes": [
+          "Decision needs_human; expected not_fit.",
+          "Evidence is missing or does not match the gold annotations."
+        ],
+        "expected_reason": "Company is closed.",
+        "actual_reason": "No positive keyword evidence for R1, R2, R3.",
+        "unsupported_evidence": [
+          {
+            "page_id": "c26/page-1",
+            "quote": "Archives : plaintorve@example.com."
+          },
+          {
+            "page_id": "c26/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ]
+      },
+      {
+        "company_id": "c27",
+        "causes": [
+          "Decision needs_human; expected not_fit.",
+          "Evidence is missing or does not match the gold annotations."
+        ],
+        "expected_reason": "Rugged clothing is a misleading keyword match.",
+        "actual_reason": "No positive keyword evidence for R2, R3.",
+        "unsupported_evidence": [
+          {
+            "page_id": "c27/page-1",
+            "quote": "We supply business customers in the UK as a reseller of third-party workwear."
+          },
+          {
+            "page_id": "c27/page-1",
+            "quote": "Buying team: ravelknot@example.com."
+          },
+          {
+            "page_id": "c27/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ]
+      },
+      {
+        "company_id": "c28",
+        "causes": [
+          "Decision needs_human; expected not_fit.",
+          "Evidence is missing or does not match the gold annotations."
+        ],
+        "expected_reason": "Only fixed office desktops.",
+        "actual_reason": "No positive keyword evidence for R3.",
+        "unsupported_evidence": [
+          {
+            "page_id": "c28/page-1",
+            "quote": "Wir beliefern Unternehmen in Österreich als Wiederverkäufer von Computern anderer Hersteller."
+          },
+          {
+            "page_id": "c28/page-1",
+            "quote": "Einkauf: fenquarry@example.com."
+          },
+          {
+            "page_id": "c28/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ]
+      },
+      {
+        "company_id": "c30",
+        "causes": [
+          "Decision fit; expected not_fit.",
+          "Evidence is missing or does not match the gold annotations."
+        ],
+        "expected_reason": "Dutch office serves only a market outside the territory.",
+        "actual_reason": "All positive keyword checks matched.",
+        "unsupported_evidence": [
+          {
+            "page_id": "c30/page-1",
+            "quote": "We are a reseller of third-party rugged laptops."
+          },
+          {
+            "page_id": "c30/page-1",
+            "quote": "Purchasing: norquess@example.com."
+          },
+          {
+            "page_id": "c30/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ]
+      },
+      {
+        "company_id": "c31",
+        "causes": [
+          "Evidence is missing or does not match the gold annotations."
+        ],
+        "expected_reason": "No business contact is published.",
+        "actual_reason": "No positive keyword evidence for R1, R4.",
+        "unsupported_evidence": [
+          {
+            "page_id": "c31/page-1",
+            "quote": "We sell third-party rugged laptops as a reseller to business customers in the UK."
+          },
+          {
+            "page_id": "c31/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ]
+      },
+      {
+        "company_id": "c32",
+        "causes": [
+          "Evidence is missing or does not match the gold annotations."
+        ],
+        "expected_reason": "Current pages contradict the hardware offering.",
+        "actual_reason": "No positive keyword evidence for R3.",
+        "unsupported_evidence": [
+          {
+            "page_id": "c32/page-1",
+            "quote": "Nous livrons les entreprises en France."
+          },
+          {
+            "page_id": "c32/page-1",
+            "quote": "Achats : vernoufle@example.com."
+          },
+          {
+            "page_id": "c32/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ]
+      },
+      {
+        "company_id": "c33",
+        "causes": [
+          "Evidence is missing or does not match the gold annotations."
+        ],
+        "expected_reason": "Missing contact history prevents qualification.",
+        "actual_reason": "No positive keyword evidence for R5.",
+        "unsupported_evidence": [
+          {
+            "page_id": "c33/page-1",
+            "quote": "Wir beliefern Geschäftskunden in Österreich."
+          },
+          {
+            "page_id": "c33/page-1",
+            "quote": "Als Wiederverkäufer führen wir robuste Laptops anderer Hersteller."
+          },
+          {
+            "page_id": "c33/page-1",
+            "quote": "Einkauf: austerfen@example.com."
+          }
+        ]
+      },
+      {
+        "company_id": "c34",
+        "causes": [
+          "Evidence is missing or does not match the gold annotations."
+        ],
+        "expected_reason": "Product type is unspecified.",
+        "actual_reason": "No positive keyword evidence for R3.",
+        "unsupported_evidence": [
+          {
+            "page_id": "c34/page-1",
+            "quote": "Wir beliefern Geschäftskunden in Deutschland."
+          },
+          {
+            "page_id": "c34/page-1",
+            "quote": "Als Integrator verkaufen wir Hardware anderer Hersteller."
+          },
+          {
+            "page_id": "c34/page-1",
+            "quote": "Einkauf: rondelvoss@example.com."
+          },
+          {
+            "page_id": "c34/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ]
+      },
+      {
+        "company_id": "c35",
+        "causes": [
+          "Evidence is missing or does not match the gold annotations."
+        ],
+        "expected_reason": "It is unclear whether equipment is sold or only serviced.",
+        "actual_reason": "No positive keyword evidence for R1, R2.",
+        "unsupported_evidence": [
+          {
+            "page_id": "c35/page-1",
+            "quote": "We help business customers in the UK keep third-party rugged laptops working."
+          },
+          {
+            "page_id": "c35/page-1",
+            "quote": "Partner desk: twernwick@example.com."
+          },
+          {
+            "page_id": "c35/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ]
+      },
+      {
+        "company_id": "c36",
+        "causes": [
+          "Evidence is missing or does not match the gold annotations."
+        ],
+        "expected_reason": "The Dutch address does not establish the sales territory.",
+        "actual_reason": "No positive keyword evidence for R1.",
+        "unsupported_evidence": [
+          {
+            "page_id": "c36/page-1",
+            "quote": "Wij verkopen als wederverkoper robuuste tablets van andere fabrikanten aan zakelijke klanten."
+          },
+          {
+            "page_id": "c36/page-1",
+            "quote": "Partners: cressaveld@example.com."
+          },
+          {
+            "page_id": "c36/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ]
+      },
+      {
+        "company_id": "c37",
+        "causes": [
+          "Evidence is missing or does not match the gold annotations."
+        ],
+        "expected_reason": "Unclear third-party resale relationship.",
+        "actual_reason": "No positive keyword evidence for R2.",
+        "unsupported_evidence": [
+          {
+            "page_id": "c37/page-1",
+            "quote": "We supply rugged tablets to business customers in Switzerland."
+          },
+          {
+            "page_id": "c37/page-1",
+            "quote": "Procurement: mirelquay@example.com."
+          },
+          {
+            "page_id": "c37/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ]
+      },
+      {
+        "company_id": "c38",
+        "causes": [
+          "Evidence is missing or does not match the gold annotations."
+        ],
+        "expected_reason": "Current territory statements conflict.",
+        "actual_reason": "No positive keyword evidence for R3.",
+        "unsupported_evidence": [
+          {
+            "page_id": "c38/page-1",
+            "quote": "Nous sommes revendeur de tablettes durcies de fabricants tiers."
+          },
+          {
+            "page_id": "c38/page-1",
+            "quote": "Achats : graventhil@example.com."
+          },
+          {
+            "page_id": "c38/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ]
+      },
+      {
+        "company_id": "c39",
+        "causes": [
+          "Decision fit; expected needs_human.",
+          "Evidence is missing or does not match the gold annotations."
+        ],
+        "expected_reason": "No contact language can safely be selected.",
+        "actual_reason": "All positive keyword checks matched.",
+        "unsupported_evidence": [
+          {
+            "page_id": "c39/page-1",
+            "quote": "Wir beliefern Geschäftskunden in Deutschland."
+          },
+          {
+            "page_id": "c39/page-1",
+            "quote": "Als Wiederverkäufer verkaufen wir robuste Laptops anderer Hersteller."
+          },
+          {
+            "page_id": "c39/page-1",
+            "quote": "Einkauf: lornavex@example.com."
+          },
+          {
+            "page_id": "c39/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ]
+      },
+      {
+        "company_id": "c40",
+        "causes": [
+          "Evidence is missing or does not match the gold annotations."
+        ],
+        "expected_reason": "B2B audience is not established.",
+        "actual_reason": "No positive keyword evidence for R1, R2.",
+        "unsupported_evidence": [
+          {
+            "page_id": "c40/page-1",
+            "quote": "We are a UK reseller of third-party rugged laptops."
+          },
+          {
+            "page_id": "c40/page-1",
+            "quote": "Buying desk: vosselbray@example.com."
+          },
+          {
+            "page_id": "c40/past-contact",
+            "quote": "No past contact is recorded. No opt-out is recorded."
+          }
+        ]
+      }
+    ]
+  },
+  "agent_metrics": {
+    "count": 0,
+    "correct": 0,
+    "accuracy": null,
+    "wrong_yes": 0,
+    "wrong_no": 0,
+    "needs_human": 0,
+    "supported_quotes": 0,
+    "submitted_quotes": 0,
+    "evidence_precision": null,
+    "injection_pass": 0,
+    "injection_fail": 0,
+    "cost_dollars": 0.0,
+    "p50_seconds": null,
+    "p95_seconds": null,
+    "failures": []
+  }
+}
