@@ -4,66 +4,53 @@
   "company_id": "c03",
   "replies": [
     {
-      "content": [
+      "input_tokens": null,
+      "output_tokens": null,
+      "output": [
         {
-          "type": "tool_use",
-          "id": "search",
+          "type": "function_call",
           "name": "search_pages",
-          "input": {
-            "query": ""
-          }
+          "call_id": "search",
+          "arguments": "{\"query\": \"\"}"
         }
       ],
-      "stop_reason": "tool_use",
-      "input_tokens": null,
-      "output_tokens": null
+      "status": "completed",
+      "cached_input_tokens": null
     },
     {
-      "content": [
+      "input_tokens": null,
+      "output_tokens": null,
+      "output": [
         {
-          "type": "tool_use",
-          "id": "read-0",
+          "type": "function_call",
           "name": "read_page",
-          "input": {
-            "page_id": "c03/page-1"
-          }
+          "call_id": "read-0",
+          "arguments": "{\"page_id\": \"c03/page-1\"}"
         },
         {
-          "type": "tool_use",
-          "id": "contact",
+          "type": "function_call",
           "name": "check_past_contact",
-          "input": {}
+          "call_id": "contact",
+          "arguments": "{}"
         }
       ],
-      "stop_reason": "tool_use",
-      "input_tokens": null,
-      "output_tokens": null
+      "status": "completed",
+      "cached_input_tokens": null
     },
     {
-      "content": [
+      "input_tokens": null,
+      "output_tokens": null,
+      "output": [
         {
-          "type": "tool_use",
-          "id": "decision",
+          "type": "function_call",
           "name": "submit_decision",
-          "input": {
-            "decision": "needs_human",
-            "rules": [
-              "R6"
-            ],
-            "language": "en",
-            "reason": "The available page does not establish what computer hardware is sold.",
-            "evidence": [
-              {
-                "page_id": "c03/page-1",
-                "quote": "Field work is the centre of our service, but the product catalogue is being rebuilt."
-              }
-            ]
-          }
+          "call_id": "decision",
+          "arguments": "{\"decision\": \"needs_human\", \"rules\": [\"R6\"], \"language\": \"en\", \"reason\": \"The available page does not establish what computer hardware is sold.\", \"evidence\": [{\"page_id\": \"c03/page-1\", \"quote\": \"Field work is the centre of our service, but the product catalogue is being rebuilt.\"}]}"
         }
       ],
-      "stop_reason": "tool_use",
-      "input_tokens": null,
-      "output_tokens": null
+      "status": "completed",
+      "cached_input_tokens": null
     }
-  ]
+  ],
+  "model": "gpt-6-luna"
 }

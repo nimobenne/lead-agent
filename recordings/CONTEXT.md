@@ -6,6 +6,6 @@ usage is null and replay has zero API cost.
 
 `uv run lead-agent record c01` makes a live run and replaces that sample only
 after a complete decision and, for a fit, a draft. The recording stores source,
-company ID, model, time and full API content blocks. No gold labels are recorded.
+company ID, model, time and full Responses API output items. No gold labels are recorded.
 
 Check: `uv run lead-agent demo`. A failed replay stops verification.

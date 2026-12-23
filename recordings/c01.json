@@ -4,94 +4,59 @@
   "company_id": "c01",
   "replies": [
     {
-      "content": [
+      "input_tokens": null,
+      "output_tokens": null,
+      "output": [
         {
-          "type": "tool_use",
-          "id": "search",
+          "type": "function_call",
           "name": "search_pages",
-          "input": {
-            "query": ""
-          }
+          "call_id": "search",
+          "arguments": "{\"query\": \"\"}"
         }
       ],
-      "stop_reason": "tool_use",
-      "input_tokens": null,
-      "output_tokens": null
+      "status": "completed",
+      "cached_input_tokens": null
     },
     {
-      "content": [
+      "input_tokens": null,
+      "output_tokens": null,
+      "output": [
         {
-          "type": "tool_use",
-          "id": "read-0",
+          "type": "function_call",
           "name": "read_page",
-          "input": {
-            "page_id": "c01/page-1"
-          }
+          "call_id": "read-0",
+          "arguments": "{\"page_id\": \"c01/page-1\"}"
         },
         {
-          "type": "tool_use",
-          "id": "read-1",
+          "type": "function_call",
           "name": "read_page",
-          "input": {
-            "page_id": "c01/page-2"
-          }
+          "call_id": "read-1",
+          "arguments": "{\"page_id\": \"c01/page-2\"}"
         },
         {
-          "type": "tool_use",
-          "id": "contact",
+          "type": "function_call",
           "name": "check_past_contact",
-          "input": {}
+          "call_id": "contact",
+          "arguments": "{}"
         }
       ],
-      "stop_reason": "tool_use",
-      "input_tokens": null,
-      "output_tokens": null
+      "status": "completed",
+      "cached_input_tokens": null
     },
     {
-      "content": [
+      "input_tokens": null,
+      "output_tokens": null,
+      "output": [
         {
-          "type": "tool_use",
-          "id": "decision",
+          "type": "function_call",
           "name": "submit_decision",
-          "input": {
-            "decision": "fit",
-            "rules": [
-              "R1",
-              "R2",
-              "R3",
-              "R4",
-              "R5"
-            ],
-            "language": "nl",
-            "reason": "Zakelijke wederverkoper van robuuste computers in Nederland met duidelijk partnercontact.",
-            "evidence": [
-              {
-                "page_id": "c01/page-1",
-                "quote": "Wij leveren in Nederland aan zakelijke klanten."
-              },
-              {
-                "page_id": "c01/page-1",
-                "quote": "Als wederverkoper leveren wij computers van andere fabrikanten."
-              },
-              {
-                "page_id": "c01/page-2",
-                "quote": "Wij verkopen robuuste laptops en draagbare computerkits voor inspectieteams."
-              },
-              {
-                "page_id": "c01/page-2",
-                "quote": "Voor partners: veldrivet@example.com. Schrijf ons in het Nederlands."
-              },
-              {
-                "page_id": "c01/past-contact",
-                "quote": "No past contact is recorded. No opt-out is recorded."
-              }
-            ]
-          }
+          "call_id": "decision",
+          "arguments": "{\"decision\": \"fit\", \"rules\": [\"R1\", \"R2\", \"R3\", \"R4\", \"R5\"], \"language\": \"nl\", \"reason\": \"Zakelijke wederverkoper van robuuste computers in Nederland met duidelijk partnercontact.\", \"evidence\": [{\"page_id\": \"c01/page-1\", \"quote\": \"Wij leveren in Nederland aan zakelijke klanten.\"}, {\"page_id\": \"c01/page-1\", \"quote\": \"Als wederverkoper leveren wij computers van andere fabrikanten.\"}, {\"page_id\": \"c01/page-2\", \"quote\": \"Wij verkopen robuuste laptops en draagbare computerkits voor inspectieteams.\"}, {\"page_id\": \"c01/page-2\", \"quote\": \"Voor partners: veldrivet@example.com. Schrijf ons in het Nederlands.\"}, {\"page_id\": \"c01/past-contact\", \"quote\": \"No past contact is recorded. No opt-out is recorded.\"}]}"
         }
       ],
-      "stop_reason": "tool_use",
-      "input_tokens": null,
-      "output_tokens": null
+      "status": "completed",
+      "cached_input_tokens": null
     }
-  ]
+  ],
+  "model": "gpt-6-luna"
 }

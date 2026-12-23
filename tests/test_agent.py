@@ -11,15 +11,16 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def call(name, values, key="tool-1"):
-    return {"type": "tool_use", "id": key, "name": name, "input": values}
+    return {"type": "function_call", "call_id": key, "name": name, "arguments": json.dumps(values)}
 
 
-def reply(*blocks, stop="tool_use"):
+def reply(*blocks, stop="completed"):
     return {
-        "content": list(blocks),
-        "stop_reason": stop,
+        "output": list(blocks),
+        "status": stop,
         "input_tokens": None,
         "output_tokens": None,
+        "cached_input_tokens": None,
     }
 
 
@@ -102,16 +103,18 @@ def test_thinking_blocks_round_trip_and_no_automatic_retries(tmp_path):
     class CapturingClient(RecordedClient):
         def create(self, request, timeout):
             if self.index == 1:
-                assert request["messages"][-2]["content"] == blocks
-                assert request["messages"][-1]["content"][0]["type"] == "tool_result"
+                assert request["input"][1:3] == blocks
+                assert request["input"][-1]["type"] == "function_call_output"
+                assert request["store"] is False
+                assert request["reasoning"] == {"effort": "low"}
+                assert "max_output_tokens" in request
             return super().create(request, timeout)
 
     blocks = [
-        {"type": "thinking", "thinking": "", "signature": "opaque"},
-        {"type": "redacted_thinking", "data": "opaque"},
+        {"type": "reasoning", "id": "rs_1", "summary": [], "encrypted_content": "opaque"},
         call("search_pages", {"query": ""}),
     ]
-    recorded = CapturingClient([reply(*blocks), reply(stop="end_turn")])
+    recorded = CapturingClient([reply(*blocks), reply(stop="completed")])
     result = run(Corpus(ROOT), "c01", recorded, tmp_path / "trace.json")
     assert result["stop_reason"] == "no_decision"
     assert len(result["steps"]) == 2
@@ -126,7 +129,10 @@ def test_response_exhaustion_still_writes_a_trace(tmp_path):
 
 def test_worst_case_output_is_reserved_before_every_paid_call(tmp_path):
     class PricedClient(RecordedClient):
-        source = "anthropic"
+        source = "openai"
+
+        def count_tokens(self, request, timeout):
+            return 1000
 
         def __init__(self):
             super().__init__(
@@ -137,10 +143,10 @@ def test_worst_case_output_is_reserved_before_every_paid_call(tmp_path):
                         "output_tokens": 1600,
                     },
                 ],
-                source="anthropic",
+                source="openai",
             )
 
-    # One request costs at most 0.0009. A second cannot fit in this budget.
+    # The first actual usage costs 0.0009; the next full reservation cannot fit.
     result = run(
         Corpus(ROOT),
         "c01",
@@ -152,7 +158,7 @@ def test_worst_case_output_is_reserved_before_every_paid_call(tmp_path):
     assert len(result["steps"]) == 1
     assert result["cost_dollars"] == 0.0009
     assert result["decision"]["decision"] == "needs_human"
-    assert str(cost("claude-haiku-5-5", 100_000, 1600)) == "0.0108"
+    assert str(cost("gpt-6-luna", 100_000, 1600)) == "0.0108"
 
 
 def test_timeout_after_response_is_conservative(tmp_path, monkeypatch):
@@ -178,8 +184,67 @@ def test_timeout_after_response_is_conservative(tmp_path, monkeypatch):
 def test_oversized_prompt_is_never_sent(tmp_path):
     class LargeClient(RecordedClient):
         def count_tokens(self, request, timeout):
-            return 100_001
+            return 272_001
 
     result = run(Corpus(ROOT), "c01", LargeClient([]), tmp_path / "trace.json")
     assert result["stop_reason"] == "input_limit"
     assert result["steps"] == []
+
+
+def test_live_client_serializes_responses_and_accounts_cached_usage(monkeypatch):
+    import httpx
+    from openai import OpenAI
+
+    from lead_agent.agent import TOOL_DEFINITIONS
+    from lead_agent.clients import LiveClient
+
+    def respond(request):
+        payload = json.loads(request.content)
+        assert request.url.path == "/v1/responses"
+        assert payload["store"] is False
+        assert payload["tools"][0]["type"] == "function"
+        assert payload["tools"][0]["parameters"]["additionalProperties"] is False
+        return httpx.Response(
+            200,
+            json={
+                "id": "resp_test",
+                "object": "response",
+                "created_at": 0,
+                "model": "gpt-6-luna",
+                "status": "completed",
+                "output": [],
+                "usage": {
+                    "input_tokens": 1000,
+                    "output_tokens": 100,
+                    "total_tokens": 1100,
+                    "input_tokens_details": {"cached_tokens": 500},
+                    "output_tokens_details": {"reasoning_tokens": 80},
+                },
+            },
+        )
+
+    monkeypatch.setenv("OPENAI_API_KEY", "test-placeholder")
+    live = LiveClient()
+    live.sdk = OpenAI(
+        api_key="test-placeholder",
+        max_retries=0,
+        http_client=httpx.Client(transport=httpx.MockTransport(respond)),
+    )
+    response = live.create(
+        {
+            "model": "gpt-6-luna",
+            "input": "Hello",
+            "store": False,
+            "tools": TOOL_DEFINITIONS,
+            "max_output_tokens": 1600,
+        },
+        1,
+    )
+    assert response["reasoning_tokens"] == 80
+    assert cost(
+        "gpt-6-luna",
+        response["input_tokens"],
+        response["output_tokens"],
+        response["cached_input_tokens"],
+    ) == __import__("decimal").Decimal("0.000105")
+    assert live.sdk.max_retries == 0

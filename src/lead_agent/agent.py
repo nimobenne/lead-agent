@@ -1,5 +1,6 @@
 """Hand-written, bounded tool loop. No framework or sending capability."""
 
+import json
 import math
 import os
 import time
@@ -13,17 +14,24 @@ from lead_agent.clients import Client
 from lead_agent.corpus import Corpus, Tools
 from lead_agent.storage import save_json
 
-DEFAULT_MODEL = "claude-haiku-5-5"
-# USD per million tokens; prompt caching is not enabled. Refuse >100k input.
-# https://platform.claude.com/docs/en/models/haiku-5-5/overview
-PRICES = {"claude-haiku-5-5": (Decimal("0.10"), Decimal("0.50"))}
+DEFAULT_MODEL = "gpt-6-luna"
+# USD per million tokens: input, cached input, output (including reasoning).
+# https://developers.openai.com/api/docs/pricing; refuse >272k input.
+PRICES = {"gpt-6-luna": (Decimal("0.10"), Decimal("0.01"), Decimal("0.50"))}
+EFFORTS = {"none", "low", "medium", "high", "xhigh", "max"}
 
 
-def cost(model: str, input_tokens: int, output_tokens: int) -> Decimal:
+def cost(model: str, input_tokens: int, output_tokens: int, cached_tokens: int = 0) -> Decimal:
     if model not in PRICES:
         raise ValueError(f"No price for model {model}")
-    incoming, outgoing = PRICES[model]
-    return (incoming * input_tokens + outgoing * output_tokens) / 1_000_000
+    if min(input_tokens, output_tokens, cached_tokens) < 0 or cached_tokens > input_tokens:
+        raise ValueError("Invalid token usage")
+    incoming, cached, outgoing = PRICES[model]
+    return (
+        incoming * (input_tokens - cached_tokens)
+        + cached * cached_tokens
+        + outgoing * output_tokens
+    ) / 1_000_000
 
 
 def object_schema(properties: dict[str, Any]) -> dict[str, Any]:
@@ -37,10 +45,11 @@ def object_schema(properties: dict[str, Any]) -> dict[str, Any]:
 
 def tool(name: str, description: str, properties: dict[str, Any]) -> dict[str, Any]:
     return {
+        "type": "function",
         "name": name,
         "description": description,
         "strict": True,
-        "input_schema": object_schema(properties),
+        "parameters": object_schema(properties),
     }
 
 
@@ -106,6 +115,10 @@ class Session:
         self.trace = trace
         self.started = time.monotonic()
         self.spent = Decimal(0)
+        self.effort = os.environ.get("LEAD_AGENT_EFFORT", "low")
+        if self.effort not in EFFORTS:
+            raise ValueError(f"LEAD_AGENT_EFFORT must be one of {sorted(EFFORTS)}")
+        trace["effort"] = self.effort
 
     def remaining(self) -> float:
         return self.limits.timeout_seconds - (time.monotonic() - self.started)
@@ -116,7 +129,12 @@ class Session:
         save_json(self.path, self.trace)
 
     def request(
-        self, system: str, messages: list[dict[str, Any]], tools: list[dict[str, Any]]
+        self,
+        system: str,
+        messages: list[dict[str, Any]],
+        tools: list[dict[str, Any]],
+        *,
+        text_format: dict[str, Any] | None = None,
     ) -> dict[str, Any] | None:
         if len(self.trace["steps"]) >= self.limits.max_steps:
             self.trace["stop_reason"] = "step_limit"
@@ -129,21 +147,30 @@ class Session:
             return None
         request = {
             "model": self.model,
-            "max_tokens": self.limits.max_output_tokens,
-            "system": system,
-            "messages": messages,
+            "max_output_tokens": self.limits.max_output_tokens,
+            "instructions": system,
+            "input": messages,
+            "store": False,
+            "include": ["reasoning.encrypted_content"],
+            "reasoning": {"effort": self.effort},
+            "truncation": "disabled",
+            "service_tier": "default",
         }
         if tools:
             request["tools"] = tools
-        # Keep this configuration and complete assistant blocks stable across the tool turn.
-        request["thinking"] = {"type": "adaptive"}
+        if text_format:
+            request["text"] = {"format": text_format}
         try:
             counted = self.client.count_tokens(request, self.remaining())
+            counted += sum(
+                s.get("response", {}).get("output_tokens") or self.limits.max_output_tokens
+                for s in self.trace["steps"]
+            )
         except Exception as exc:
             self.trace["stop_reason"] = "client_error"
             self.trace["error"] = type(exc).__name__
             return None
-        if counted < 0 or counted > 100_000:
+        if counted < 0 or counted > 272_000:
             self.trace["stop_reason"] = "input_limit"
             return None
         reserve = cost(self.model, counted, self.limits.max_output_tokens)
@@ -157,7 +184,8 @@ class Session:
             "number": len(self.trace["steps"]) + 1,
             "state": "in_flight",
             "reserved_dollars": float(reserve),
-            "counted_input_tokens": counted,
+            "input_token_upper_bound": counted,
+            "request": json.loads(json.dumps(request)),
             "tools": [],
         }
         self.trace["steps"].append(step)
@@ -167,7 +195,7 @@ class Session:
             response = self.client.create(request, self.remaining())
         except Exception as exc:
             # Reserve the worst case if the request may have reached the provider.
-            if self.client.source == "anthropic":
+            if self.client.source == "openai":
                 self.spent += reserve
             step.update(state="uncertain", error=type(exc).__name__)
             self.trace["stop_reason"] = "timeout" if self.remaining() <= 0 else "client_error"
@@ -176,14 +204,26 @@ class Session:
         step.update(
             state="complete", response=response, latency_seconds=round(time.monotonic() - start, 6)
         )
-        if self.client.source == "anthropic":
-            self.spent += cost(self.model, response["input_tokens"], response["output_tokens"])
+        if self.client.source == "openai":
+            self.spent += cost(
+                self.model,
+                response["input_tokens"],
+                response["output_tokens"],
+                response.get("cached_input_tokens") or 0,
+            )
         self.checkpoint()
         if self.remaining() <= 0 or self.spent > Decimal(str(self.limits.max_dollars)):
             self.trace["stop_reason"] = "timeout" if self.remaining() <= 0 else "cost_limit"
             return None
-        if response["stop_reason"] in ("max_tokens", "refusal"):
-            self.trace["stop_reason"] = response["stop_reason"]
+        if response["status"] != "completed":
+            self.trace["stop_reason"] = response["status"]
+            return None
+        if any(
+            part.get("type") == "refusal"
+            for item in response["output"]
+            for part in item.get("content", [])
+        ):
+            self.trace["stop_reason"] = "refusal"
             return None
         return response
 
@@ -230,17 +270,20 @@ def run(
         response = session.request(system, messages, TOOL_DEFINITIONS)
         if response is None:
             break
-        # Preserve thinking and redacted_thinking verbatim and in order.
-        messages.append({"role": "assistant", "content": response["content"]})
+        # Replay all output items, including encrypted reasoning, in their original order.
+        messages.extend(response["output"])
         results = []
-        for block in response["content"]:
-            if block["type"] != "tool_use":
+        for block in response["output"]:
+            if block["type"] != "function_call":
                 continue
-            name, values = block["name"], block["input"]
+            name, values = block["name"], block["arguments"]
             error = False
             try:
                 if tools.decision is not None:
                     raise ValueError("A decision is already submitted")
+                values = json.loads(values)
+                if not isinstance(values, dict):
+                    raise ValueError("Tool arguments must be a JSON object")
                 output = tools.execute(name, values)
             except (ValueError, TypeError, KeyError) as exc:
                 error = True
@@ -248,20 +291,17 @@ def run(
             session.trace["steps"][-1]["tools"].append(
                 {"name": name, "input": values, "output": output, "is_error": error}
             )
-            import json
-
             results.append(
                 {
-                    "type": "tool_result",
-                    "tool_use_id": block["id"],
-                    "is_error": error,
-                    "content": json.dumps(output, ensure_ascii=False),
+                    "type": "function_call_output",
+                    "call_id": block["call_id"],
+                    "output": json.dumps(output, ensure_ascii=False),
                 }
             )
         if not results:
             trace["stop_reason"] = "no_decision"
             break
-        messages.append({"role": "user", "content": results})
+        messages.extend(results)
         session.checkpoint()
     if tools.decision is None:
         trace["decision"] = {

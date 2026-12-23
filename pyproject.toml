@@ -3,7 +3,7 @@ name = "lead-agent"
 version = "0.1.0"
 description = "An evidence-backed prospect research demo with human approval."
 requires-python = ">=3.12"
-dependencies = ["anthropic>=2,<3"]
+dependencies = ["openai>=2,<3"]
 
 [project.scripts]
 lead-agent = "lead_agent.cli:main"

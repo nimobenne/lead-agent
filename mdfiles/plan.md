@@ -18,7 +18,7 @@ Status lives in the GitHub issues. Do them in this order.
 
 ## Choices
 
-- Python and the Claude API with tool use. Pick the model from current docs when building.
+- Python and the OpenAI Responses API with function calling, on `gpt-6-luna`.
 - A plain loop, no agent framework, so every step can be explained.
 - Search and pages are local files, so results repeat and the demo is free to run.
 - Command line only. No web app.
