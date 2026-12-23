@@ -56,6 +56,26 @@
       ],
       "status": "completed",
       "cached_input_tokens": null
+    },
+    {
+      "output": [
+        {
+          "type": "message",
+          "role": "assistant",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [],
+              "text": "{\"text\": \"Beste inkoopteam, jullie leveren robuuste laptops en draagbare computerkits aan inspectieteams in Nederland. Wij maken draagbare robuuste computerkits en zoeken wederverkopers. Is een kort gesprek over een mogelijke samenwerking interessant?\"}"
+            }
+          ]
+        }
+      ],
+      "status": "completed",
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null
     }
   ],
   "model": "gpt-6-luna"

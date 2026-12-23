@@ -5,6 +5,7 @@ import uuid
 from pathlib import Path
 
 from lead_agent.agent import Limits, run
+from lead_agent.approval import review
 from lead_agent.clients import LiveClient, RecordedClient
 from lead_agent.corpus import Corpus
 from lead_agent.storage import save_json
@@ -23,8 +24,12 @@ def main() -> int:
         sub.add_argument("--max-dollars", type=float, default=0.02)
         sub.add_argument("--timeout", type=float, default=60)
     commands.add_parser("demo")
+    commands.add_parser("review")
     args = parser.parse_args()
     try:
+        if args.command == "review":
+            review(args.output_dir / "drafts")
+            return 0
         corpus = Corpus(Path.cwd())
         if args.command == "demo":
             for cid in DEMO_IDS:
@@ -35,6 +40,8 @@ def main() -> int:
                     f"{cid} {result['company']}: {result['decision']['decision']} "
                     f"({result['source']}, ${result['cost_dollars']:.6f})"
                 )
+                if "draft_path" in result:
+                    print(f"Pending draft: {result['draft_path']}")
             return 0
         cid = corpus.find(args.company)
         if args.command == "record" and cid not in DEMO_IDS:
@@ -52,6 +59,8 @@ def main() -> int:
         )
         print(f"{result['company']}: {result['decision']['decision']} ({result['stop_reason']})")
         print(f"Trace: {path}")
+        if "draft_path" in result:
+            print(f"Pending draft: {result['draft_path']}. Use review before any approval.")
         if args.command == "record":
             if result["stop_reason"] != "submitted":
                 raise ValueError("Incomplete run; kept the existing recording")
