@@ -14,7 +14,12 @@ An AI agent that researches a company, decides if it is a good fit and drafts a 
 ## Check and vital flows
 
 Check: `uv run python -m lead_agent.check` (ruff, formatting, mypy, pytest).
-Run commands from the repository root. Proposed vital flows, waiting for Nimo's approval:
+Run commands from the repository root. CI runs this command and
+`uv run lead-agent demo` with no API key. The offline baseline command is
+`uv run lead-agent eval --rules-only`; its results live in `results/`.
+Live evaluation needs `OPENAI_API_KEY` and remains pending until a key is available.
+
+Proposed vital flows, waiting for Nimo's approval:
 
 1. The demo runs from a fresh clone with no API key, using recorded model replies.
 2. A poor fit stops before a message is drafted.
