@@ -13,7 +13,8 @@ An AI agent that researches a company, decides if it is a good fit and drafts a 
 
 ## Check and vital flows
 
-Not built yet. The first build issue adds one `check` command (lint, types, tests). Proposed vital flows, waiting for Nimo's approval:
+Check: `uv run python -m lead_agent.check` (ruff, formatting, mypy, pytest).
+Run commands from the repository root. Proposed vital flows, waiting for Nimo's approval:
 
 1. The demo runs from a fresh clone with no API key, using recorded model replies.
 2. A poor fit stops before a message is drafted.

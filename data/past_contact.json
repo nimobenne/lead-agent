@@ -1,0 +1,162 @@
+{
+  "c01": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c02": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c03": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c04": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c05": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c06": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c07": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c08": {
+    "status": "opt_out",
+    "text": "The company requested no further contact. Do not approach."
+  },
+  "c09": {
+    "status": "unknown",
+    "text": "Contact history is incomplete. Prior contact and opt-out status are unknown."
+  },
+  "c10": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c11": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c12": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c13": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c14": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c15": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c16": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c17": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c18": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c19": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c20": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c21": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c22": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c23": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c24": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c25": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c26": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c27": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c28": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c29": {
+    "status": "contacted",
+    "text": "A previous approach is recorded. Do not make another first approach."
+  },
+  "c30": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c31": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c32": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c33": {
+    "status": "unknown",
+    "text": "Contact history is incomplete. Prior contact and opt-out status are unknown."
+  },
+  "c34": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c35": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c36": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c37": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c38": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c39": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  },
+  "c40": {
+    "status": "never",
+    "text": "No past contact is recorded. No opt-out is recorded."
+  }
+}
