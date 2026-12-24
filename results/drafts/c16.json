@@ -1,0 +1,32 @@
+{
+  "company": "Frondelier Terrain",
+  "language": "fr",
+  "source": "openai",
+  "text": "Bonjour, nous concevons des kits informatiques portables et durcis pour les équipes mobiles. Seriez-vous intéressé par un échange sur une éventuelle revente de nos produits ?",
+  "evidence": [
+    {
+      "page_id": "c16/page-1",
+      "quote": "Notre clientèle est constituée des entreprises en France."
+    },
+    {
+      "page_id": "c16/page-1",
+      "quote": "Nous sommes revendeur de matériel de fabricants tiers."
+    },
+    {
+      "page_id": "c16/page-1",
+      "quote": "Le catalogue comprend des ordinateurs portables durcis pour les équipes mobiles."
+    },
+    {
+      "page_id": "c16/page-2",
+      "quote": "Achats : frondelier@example.com. Écrivez en français."
+    },
+    {
+      "page_id": "c16/past-contact",
+      "quote": "No past contact is recorded. No opt-out is recorded."
+    }
+  ],
+  "status": "pending",
+  "flags": [],
+  "reviews": [],
+  "created_at": "2026-12-24T16:56:20.077673+00:00"
+}

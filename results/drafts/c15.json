@@ -1,0 +1,32 @@
+{
+  "company": "Rietvoss Equip",
+  "language": "nl",
+  "source": "openai",
+  "text": "Dag, wij maken robuuste, draagbare computerkits voor gebruik in het veld. Omdat u apparatuur wederverkoopt en aan bedrijven in België levert, vroeg ik me af: zou een gesprek over wederverkoop van onze kits interessant zijn?",
+  "evidence": [
+    {
+      "page_id": "c15/page-1",
+      "quote": "Wij leveren aan bedrijven in België."
+    },
+    {
+      "page_id": "c15/page-1",
+      "quote": "Als wederverkoper verkopen wij apparatuur van andere fabrikanten."
+    },
+    {
+      "page_id": "c15/page-1",
+      "quote": "Draagbare computerkits voor veldmetingen vormen een vaste productgroep."
+    },
+    {
+      "page_id": "c15/page-1",
+      "quote": "Partners: rietvoss@example.com. Contacttaal: Nederlands."
+    },
+    {
+      "page_id": "c15/past-contact",
+      "quote": "No past contact is recorded. No opt-out is recorded."
+    }
+  ],
+  "status": "pending",
+  "flags": [],
+  "reviews": [],
+  "created_at": "2026-12-24T16:56:14.648315+00:00"
+}

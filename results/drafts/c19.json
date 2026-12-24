@@ -1,0 +1,32 @@
+{
+  "company": "Bastrelune Mobile",
+  "language": "fr",
+  "source": "openai",
+  "text": "Bonjour, j’ai vu que votre atelier intègre et vend des appareils tiers, et propose des stations informatiques transportables pour les relevés de terrain. Nous concevons des kits informatiques portables et robustes et recherchons des revendeurs. Une conversation à ce sujet vous serait-elle utile ?",
+  "evidence": [
+    {
+      "page_id": "c19/page-1",
+      "quote": "Nous livrons les entreprises en Belgique."
+    },
+    {
+      "page_id": "c19/page-1",
+      "quote": "Notre atelier est intégrateur et vend les appareils de fabricants tiers."
+    },
+    {
+      "page_id": "c19/page-1",
+      "quote": "Nous proposons des stations informatiques transportables pour les relevés de terrain."
+    },
+    {
+      "page_id": "c19/page-1",
+      "quote": "Achats : bastrelune@example.com. Langue de contact : français."
+    },
+    {
+      "page_id": "c19/past-contact",
+      "quote": "No past contact is recorded. No opt-out is recorded."
+    }
+  ],
+  "status": "pending",
+  "flags": [],
+  "reviews": [],
+  "created_at": "2026-12-24T16:56:39.402261+00:00"
+}

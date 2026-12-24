@@ -1,0 +1,32 @@
+{
+  "company": "Dunverret Integrations",
+  "language": "de",
+  "source": "openai",
+  "text": "Guten Tag, wir fertigen robuste, portable Computer-Kits und suchen Reseller. Da Sie als Integrator Hardware anderer Hersteller verkaufen und robuste Tablets für Wartungstrupps vorbereiten: Wäre ein Gespräch über eine mögliche Reseller-Partnerschaft für Sie interessant?",
+  "evidence": [
+    {
+      "page_id": "c20/page-1",
+      "quote": "Wir beliefern Unternehmen in Deutschland."
+    },
+    {
+      "page_id": "c20/page-1",
+      "quote": "Als Integrator verkaufen wir Hardware anderer Hersteller."
+    },
+    {
+      "page_id": "c20/page-1",
+      "quote": "Unsere Werkstatt bereitet robuste Tablets für Wartungstrupps vor."
+    },
+    {
+      "page_id": "c20/page-2",
+      "quote": "Für neue Lieferanten ist der Einkauf zuständig: dunverret@example.com. Unsere Kontaktsprache ist Deutsch."
+    },
+    {
+      "page_id": "c20/past-contact",
+      "quote": "No past contact is recorded. No opt-out is recorded."
+    }
+  ],
+  "status": "pending",
+  "flags": [],
+  "reviews": [],
+  "created_at": "2026-12-24T16:56:45.824522+00:00"
+}

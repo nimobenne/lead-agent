@@ -1,0 +1,32 @@
+{
+  "company": "Pelvarden Systems",
+  "language": "nl",
+  "source": "openai",
+  "text": "Goedendag, wij maken draagbare, robuuste computerkits en zoeken wederverkopers. Omdat u zakelijke klanten in Nederland bedient en computers van andere fabrikanten verkoopt, wilde ik vragen: zou een gesprek over wederverkoop interessant zijn?",
+  "evidence": [
+    {
+      "page_id": "c11/page-1",
+      "quote": "Wij bedienen zakelijke klanten in Nederland."
+    },
+    {
+      "page_id": "c11/page-1",
+      "quote": "Wij verkopen als wederverkoper computers van andere fabrikanten."
+    },
+    {
+      "page_id": "c11/page-2",
+      "quote": "Wij leveren robuuste tablets voor onderhoud op locatie."
+    },
+    {
+      "page_id": "c11/page-2",
+      "quote": "Inkoop en partners: pelvarden@example.com. Graag in het Nederlands."
+    },
+    {
+      "page_id": "c11/past-contact",
+      "quote": "No past contact is recorded. No opt-out is recorded."
+    }
+  ],
+  "status": "pending",
+  "flags": [],
+  "reviews": [],
+  "created_at": "2026-12-24T16:55:51.756669+00:00"
+}

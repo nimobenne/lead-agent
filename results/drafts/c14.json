@@ -1,0 +1,32 @@
+{
+  "company": "Osterquill Technik",
+  "language": "de",
+  "source": "openai",
+  "text": "Guten Tag, Ihr Fachhandel beliefert Unternehmen in Österreich und führt robuste Tablets für den Außendienst. Wir stellen portable, robuste Computer-Kits her und suchen Wiederverkäufer. Wäre ein Gespräch über eine mögliche Zusammenarbeit für Sie interessant?",
+  "evidence": [
+    {
+      "page_id": "c14/page-1",
+      "quote": "Unser Fachhandel beliefert Unternehmen in Österreich."
+    },
+    {
+      "page_id": "c14/page-1",
+      "quote": "Wir verkaufen als Wiederverkäufer Geräte anderer Hersteller."
+    },
+    {
+      "page_id": "c14/page-1",
+      "quote": "Robuste Tablets für den Außendienst gehören zum Sortiment."
+    },
+    {
+      "page_id": "c14/page-2",
+      "quote": "Einkauf: osterquill@example.com. Bitte auf Deutsch schreiben."
+    },
+    {
+      "page_id": "c14/past-contact",
+      "quote": "No past contact is recorded. No opt-out is recorded."
+    }
+  ],
+  "status": "pending",
+  "flags": [],
+  "reviews": [],
+  "created_at": "2026-12-24T16:56:08.706382+00:00"
+}

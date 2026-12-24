@@ -1,0 +1,32 @@
+{
+  "company": "Klimberve Systems",
+  "language": "de",
+  "source": "openai",
+  "text": "Guten Tag, ich melde mich, weil Sie robuste Laptops weiterverkaufen. Wir stellen robuste, portable Computer-Kits her und suchen Wiederverkäufer in der Schweiz. Wäre ein kurzes Gespräch über eine mögliche Zusammenarbeit für Sie interessant?",
+  "evidence": [
+    {
+      "page_id": "c18/page-1",
+      "quote": "Wir beliefern Geschäftskunden in der Schweiz."
+    },
+    {
+      "page_id": "c18/page-1",
+      "quote": "Als Wiederverkäufer verkaufen wir robuste Laptops anderer Hersteller."
+    },
+    {
+      "page_id": "c18/page-1",
+      "quote": "Partnerkontakt: klimberve@example.com. Korrespondenz auf Deutsch."
+    },
+    {
+      "page_id": "c18/page-2",
+      "quote": "The workshop mounts docking hardware before delivery."
+    },
+    {
+      "page_id": "c18/past-contact",
+      "quote": "No past contact is recorded. No opt-out is recorded."
+    }
+  ],
+  "status": "pending",
+  "flags": [],
+  "reviews": [],
+  "created_at": "2026-12-24T16:56:32.027573+00:00"
+}

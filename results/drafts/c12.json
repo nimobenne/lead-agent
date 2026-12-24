@@ -1,0 +1,32 @@
+{
+  "company": "Weybracken Supply",
+  "language": "en",
+  "source": "openai",
+  "text": "Hello Weybracken team,\n\nI saw that you resell business hardware in the UK and stock rugged laptops for maintenance teams. We make portable rugged computer kits and are looking for resellers. Would a conversation about whether they might fit your range be useful?\n\nBest,\n[Name]",
+  "evidence": [
+    {
+      "page_id": "c12/page-1",
+      "quote": "We sell third-party hardware as a reseller to business customers in the UK."
+    },
+    {
+      "page_id": "c12/page-1",
+      "quote": "Rugged laptops are stocked for maintenance teams."
+    },
+    {
+      "page_id": "c12/page-1",
+      "quote": "Purchasing: weybracken@example.com. Contact language: English."
+    },
+    {
+      "page_id": "c12/page-2",
+      "quote": "Buyers can ask us to fit the supplied vehicle mount."
+    },
+    {
+      "page_id": "c12/past-contact",
+      "quote": "No past contact is recorded. No opt-out is recorded."
+    }
+  ],
+  "status": "pending",
+  "flags": [],
+  "reviews": [],
+  "created_at": "2026-12-24T16:55:59.215387+00:00"
+}

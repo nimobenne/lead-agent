@@ -8,3 +8,4 @@ __pycache__/
 runs/
 dist/
 results/.*.lock
+results/*-traces/

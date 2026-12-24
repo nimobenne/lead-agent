@@ -1,0 +1,32 @@
+{
+  "company": "Zantrille Mobile",
+  "language": "fr",
+  "source": "openai",
+  "text": "Bonjour, nous fabriquons des kits informatiques portables et robustes, et cherchons des revendeurs. Seriez-vous ouvert à une conversation à ce sujet ?",
+  "evidence": [
+    {
+      "page_id": "c13/page-1",
+      "quote": "Nous équipons les entreprises en France."
+    },
+    {
+      "page_id": "c13/page-1",
+      "quote": "Comme intégrateur, nous vendons des ordinateurs de fabricants tiers."
+    },
+    {
+      "page_id": "c13/page-1",
+      "quote": "Nous préparons des stations informatiques transportables pour les chantiers."
+    },
+    {
+      "page_id": "c13/page-1",
+      "quote": "Contact achats : zantrille@example.com. Langue : français."
+    },
+    {
+      "page_id": "c13/past-contact",
+      "quote": "No past contact is recorded. No opt-out is recorded."
+    }
+  ],
+  "status": "pending",
+  "flags": [],
+  "reviews": [],
+  "created_at": "2026-12-24T16:56:03.957895+00:00"
+}

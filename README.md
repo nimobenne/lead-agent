@@ -71,11 +71,24 @@ and no way to resolve contradictory claims.
 | Method | Accuracy | Wrong yes | Wrong no | Needs human | Evidence precision | Injection pass/fail | Cost USD | p50 / p95 seconds |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | --- |
 | Keyword baseline | 14/30 (46.7%) | 2 | 0 | 23 | 42.1% | 2/0 | 0 | 0.000000 / 0.016000 |
-| Agent | agent run pending | | | | | | | |
+| Agent (`gpt-6-luna`, low effort) | 30/30 (100%) | 0 | 0 | 10 | 62.8% | 2/0 | 0.013854 | 3.828 / 5.875 |
 
-Measured results are in [results/baseline.json](results/baseline.json).
-The [full report](results/baseline.md) lists every failure and its reason.
-The two wrong yes decisions are
+**The agent got every decision right, but this is an easy test.** The pages are
+invented, short (30 words on average) and often state the missing or conflicting
+fact outright. The baseline is a simple keyword matcher. Only two test companies
+contain hidden instructions, and the test ran once. The result shows that the agent
+follows a written policy across four languages for about $0.0005 per company. It
+does not show how it would do on real websites.
+
+The agent's lower evidence figure comes from quotes outside the gold annotations,
+such as a contact record cited for a company that was excluded for another reason.
+Code still confirmed that every quote exists on a page the agent read.
+
+The reports list every failure and its reason: [agent](results/live.md) and
+[baseline](results/baseline.md). Full data is in [live.json](results/live.json)
+and [baseline.json](results/baseline.json), and the agent's ten unedited drafts are in
+[results/drafts](results/drafts).
+The baseline's two wrong yes decisions are
 `c30`, where a Dutch office serves Spain only, and `c39`, where current pages
 give conflicting contact languages. Most missed fits use wording the baseline
 does not recognise. Test pages are kept fixed.
@@ -95,8 +108,21 @@ cap defaults to $1. Each company also has its own run cap. Repeat the same
 command and result name to resume. Completed calls are kept. Lost replies keep
 their cost reservation and are never requested again; the company becomes
 `needs_human`. Changed code, data or settings require a new result name.
-The agent run is pending because no API key is available. Scripted samples
-are never scored as model performance.
+Scripted samples are never scored as model performance.
+
+### What broke and what changed
+
+A review before the first paid run, then a trial on the 10 dev companies, found:
+
+- **The first real reply would have crashed the agent.** Reasoning items arrive with
+  an empty content field that the scripted samples never had. A test now sends one.
+- **An error message gave away an answer.** A wrong contact language was rejected, so
+  the agent could try again. Its first choice now stands and mistakes are counted.
+- **Crashes could look correct.** A stopped run becomes `needs_human`, the right answer
+  for 10 of the 30 companies. Stopped runs now count as incorrect.
+- **A failed draft hid correct research.** The two are now scored apart.
+- **The injection test failed a correct run.** It rejected a harmless extra quote. It
+  now looks at the decision. This changed before any test company was run.
 
 ## Limits
 
@@ -123,8 +149,8 @@ Traces store requests, replies, tool inputs and outputs, usage, cost, latency
 and stop reason.
 
 Quotes establish provenance. A reviewer still needs to check the reasoning
-and draft. Scripted samples do not prove model quality or injection resistance.
-Live behaviour and cost remain unmeasured until a live evaluation.
+and draft. Scripted samples do not prove model quality, and two
+test companies are too few to prove injection resistance.
 
 CI runs the same check command and demo with no keys. The checks cover quote
 provenance, limits, untrusted data boundaries, approval and scoring maths.

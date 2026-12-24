@@ -17,7 +17,8 @@ Check: `uv run python -m lead_agent.check` (ruff, formatting, mypy, pytest).
 Run commands from the repository root. CI runs this command and
 `uv run lead-agent demo` with no API key. The offline baseline command is
 `uv run lead-agent eval --rules-only`; its results live in `results/`.
-Live evaluation needs `OPENAI_API_KEY` and remains pending until a key is available.
+The live evaluation is done; results are in `results/live.md`. Do not tune on the 30 test
+companies. A new run needs `OPENAI_API_KEY` and a new result name.
 
 Proposed vital flows, waiting for Nimo's approval:
 

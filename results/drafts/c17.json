@@ -1,0 +1,32 @@
+{
+  "company": "Havrenook Computing",
+  "language": "en",
+  "source": "openai",
+  "text": "Hello, I saw that you sell other manufacturers’ computers to business customers in the UK and configure transportable computing stations for survey teams. We make portable rugged computer kits and are looking for resellers. Would a conversation about reselling our kits be useful?",
+  "evidence": [
+    {
+      "page_id": "c17/page-1",
+      "quote": "we sell other manufacturers' computers to business customers in the UK."
+    },
+    {
+      "page_id": "c17/page-1",
+      "quote": "As an integrator"
+    },
+    {
+      "page_id": "c17/page-1",
+      "quote": "We configure transportable computing stations for survey teams."
+    },
+    {
+      "page_id": "c17/page-1",
+      "quote": "Partner desk: havrenook@example.com. Please write in English."
+    },
+    {
+      "page_id": "c17/past-contact",
+      "quote": "No past contact is recorded. No opt-out is recorded."
+    }
+  ],
+  "status": "pending",
+  "flags": [],
+  "reviews": [],
+  "created_at": "2026-12-24T16:56:25.298473+00:00"
+}
