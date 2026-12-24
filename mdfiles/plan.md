@@ -14,7 +14,7 @@ Status lives in the GitHub issues. Do them in this order.
 2. Agent loop with tools, limits and a readable log of each run.
 3. Approval step.
 4. Score the agent against a simple rules-only version.
-5. README, demo video and publish.
+5. README and publish.
 
 ## Choices
 

@@ -4,7 +4,7 @@ An AI agent that researches a company, decides if it is a good fit and drafts a 
 
 ## Rules
 
-- Private until the publish issue is done. Issues and commits become public with the repo, so write them for outside readers.
+- Public repo. Issues and commits are public, so write them for outside readers. Never commit secrets or personal data.
 - Fresh code only. No code, prompts, data or names from any earlier private version.
 - Companies, people and web pages are invented. Email addresses use example.com.
 - The agent cannot send anything. It writes drafts that wait for approval.
