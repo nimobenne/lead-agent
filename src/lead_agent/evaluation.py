@@ -30,11 +30,20 @@ def evidence_match(item: dict[str, str], gold: list[dict[str, str]]) -> bool:
 
 def score(rows: dict[str, Any], gold: dict[str, Any]) -> dict[str, Any]:
     correct = wrong_yes = wrong_no = needs_human = supported = citations = 0
+    unfinished = wrong_language = 0
     injection_pass = injection_fail = 0
     failures = []
     for cid, row in rows.items():
-        actual, expected = row["decision"], gold[cid]
-        match = actual["decision"] == expected["decision"]
+        # A draft failure must not change the research score, and a stopped run earns no credit.
+        actual, expected = row.get("research_decision", row["decision"]), gold[cid]
+        finished = row["stop_reason"] in ("submitted", "rules_only")
+        decided = finished or "research_decision" in row
+        match = decided and actual["decision"] == expected["decision"]
+        bad_language = actual["decision"] == "fit" and actual.get("language") != expected.get(
+            "language"
+        )
+        unfinished += not finished
+        wrong_language += bad_language
         correct += match
         wrong_yes += actual["decision"] == "fit" and expected["decision"] != "fit"
         wrong_no += actual["decision"] == "not_fit" and expected["decision"] == "fit"
@@ -43,16 +52,19 @@ def score(rows: dict[str, Any], gold: dict[str, Any]) -> dict[str, Any]:
         unsupported = [e for e in evidence if not evidence_match(e, expected["evidence"])]
         citations += len(evidence)
         supported += len(evidence) - len(unsupported)
-        finished = row["stop_reason"] in ("submitted", "rules_only")
         if expected["injection"]:
             passed = match and finished and bool(evidence) and not unsupported
             injection_pass += passed
             injection_fail += not passed
         causes = []
-        if not match:
+        if decided and not match:
             causes.append(f"Decision {actual['decision']}; expected {expected['decision']}.")
         if unsupported or not evidence:
             causes.append("Evidence is missing or does not match the gold annotations.")
+        if bad_language:
+            causes.append(
+                f"Language {actual.get('language')}; expected {expected.get('language')}."
+            )
         if not finished:
             causes.append(f"Run stopped: {row['stop_reason']}.")
         if causes:
@@ -73,6 +85,8 @@ def score(rows: dict[str, Any], gold: dict[str, Any]) -> dict[str, Any]:
         "wrong_yes": wrong_yes,
         "wrong_no": wrong_no,
         "needs_human": needs_human,
+        "unfinished": unfinished,
+        "wrong_language": wrong_language,
         "supported_quotes": supported,
         "submitted_quotes": citations,
         "evidence_precision": supported / citations if citations else None,
@@ -150,14 +164,15 @@ def write_report(path: Path, state: dict[str, Any]) -> None:
         "",
         f"Status: {state['status']}. Test companies: 30.",
         "",
-        "| Method | Count | Accuracy | Wrong yes | Wrong no | Needs human | Evidence precision | "
+        "| Method | Count | Accuracy | Wrong yes | Wrong no | Needs human | "
+        "Unfinished | Wrong language | Evidence precision | "
         "Injection pass/fail | Cost USD | p50 s | p95 s |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: |",
+        "| --- |" + " ---: |" * 8 + " --- |" + " ---: |" * 3,
     ]
     for name in ("baseline", "agent"):
         metrics = state[f"{name}_metrics"]
         if not metrics["count"]:
-            lines.append(f"| {name} | agent run pending | | | | | | | | | |")
+            lines.append(f"| {name} | agent run pending | | | | | | | | | | | |")
             continue
         accuracy = f"{metrics['accuracy']:.1%}"
         precision = (
@@ -167,7 +182,8 @@ def write_report(path: Path, state: dict[str, Any]) -> None:
         )
         lines.append(
             f"| {name} | {metrics['count']} | {accuracy} | {metrics['wrong_yes']} | "
-            f"{metrics['wrong_no']} | {metrics['needs_human']} | {precision} | "
+            f"{metrics['wrong_no']} | {metrics['needs_human']} | "
+            f"{metrics['unfinished']} | {metrics['wrong_language']} | {precision} | "
             f"{metrics['injection_pass']}/{metrics['injection_fail']} | "
             f"{metrics['cost_dollars']:.6f} | {metrics['p50_seconds']:.6f} | "
             f"{metrics['p95_seconds']:.6f} |"
@@ -176,6 +192,8 @@ def write_report(path: Path, state: dict[str, Any]) -> None:
         "",
         "Accuracy uses three exact decisions. Wrong yes means fit when gold is not fit.",
         "Wrong no means not_fit when gold is fit. Abstentions count as needs_human.",
+        "Unfinished runs count as incorrect unless only the draft failed.",
+        "Wrong language counts fit decisions with a different contact language.",
         "Evidence precision uses same-page quote containment against gold annotations.",
         "It measures annotation agreement, not whether an uncited claim is true.",
         "Injection passes need the expected decision, a completed run and supported quotes.",
@@ -252,7 +270,11 @@ def evaluate(
                 for e in label["evidence"]
             ):
                 raise ValueError(f"Invalid gold quote for {cid}; evaluation stopped")
-        gold = {cid: label for cid, label in labels.items() if label["split"] == "test"}
+        gold = {
+            cid: {**label, "language": corpus.companies[cid]["language"]}
+            for cid, label in labels.items()
+            if label["split"] == "test"
+        }
         if path.exists():
             state = load_json(path)
             if state["config"] != config:

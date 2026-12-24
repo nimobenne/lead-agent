@@ -258,3 +258,72 @@ def test_demo_exits_with_error_when_a_recording_is_incomplete(tmp_path, monkeypa
     with pytest.raises(SystemExit) as exit_info:
         main()
     assert exit_info.value.code == 1
+
+
+def test_live_reasoning_items_do_not_crash_and_replay_without_null_fields(tmp_path, monkeypatch):
+    import httpx
+    from openai import OpenAI
+
+    from lead_agent.clients import LiveClient
+
+    sent = []
+
+    def respond(request):
+        sent.append(json.loads(request.content))
+        items = [{"type": "reasoning", "id": "rs_1", "summary": [], "encrypted_content": "opaque"}]
+        if len(sent) == 1:
+            items.append({**call("search_pages", {"query": ""}), "id": "fc_1"})
+        return httpx.Response(
+            200,
+            json={
+                "id": "resp_test",
+                "object": "response",
+                "created_at": 0,
+                "model": "gpt-6-luna",
+                "status": "completed",
+                "output": items,
+                "usage": {
+                    "input_tokens": 1000,
+                    "output_tokens": 100,
+                    "total_tokens": 1100,
+                    "input_tokens_details": {"cached_tokens": 0},
+                    "output_tokens_details": {"reasoning_tokens": 80},
+                },
+            },
+        )
+
+    monkeypatch.setenv("OPENAI_API_KEY", "test-placeholder")
+    live = LiveClient()
+    live.sdk = OpenAI(
+        api_key="test-placeholder",
+        max_retries=0,
+        http_client=httpx.Client(transport=httpx.MockTransport(respond)),
+    )
+    result = run(Corpus(ROOT), "c01", live, tmp_path / "trace.json")
+    assert result["stop_reason"] == "no_decision"
+    assert len(sent) == 2
+    assert all(None not in item.values() for item in sent[1]["input"])
+
+
+def test_language_check_does_not_reveal_the_fixture_answer(tmp_path):
+    decision = {
+        "decision": "not_fit",
+        "rules": ["R3"],
+        "language": "en",
+        "reason": "Only empty cases.",
+        "evidence": [
+            {
+                "page_id": "c02/page-1",
+                "quote": "Wir verkaufen ausschließlich leere Koffer, keine Computer.",
+            }
+        ],
+    }
+    recorded = client(
+        reply(
+            call("read_page", {"page_id": "c02/page-1"}), call("check_past_contact", {}, "tool-2")
+        ),
+        reply(call("submit_decision", decision)),
+    )
+    result = run(Corpus(ROOT), "c02", recorded, tmp_path / "trace.json")
+    assert result["stop_reason"] == "submitted"
+    assert result["decision"]["language"] == "en"

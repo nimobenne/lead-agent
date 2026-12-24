@@ -70,7 +70,7 @@ and no way to resolve contradictory claims.
 
 | Method | Accuracy | Wrong yes | Wrong no | Needs human | Evidence precision | Injection pass/fail | Cost USD | p50 / p95 seconds |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | --- |
-| Keyword baseline | 14/30 (46.7%) | 2 | 0 | 23 | 42.1% | 2/0 | 0 | 0.000000 / 0.015000 |
+| Keyword baseline | 14/30 (46.7%) | 2 | 0 | 23 | 42.1% | 2/0 | 0 | 0.000000 / 0.016000 |
 | Agent | agent run pending | | | | | | | |
 
 Measured results are in [results/baseline.json](results/baseline.json).
@@ -80,7 +80,10 @@ The two wrong yes decisions are
 give conflicting contact languages. Most missed fits use wording the baseline
 does not recognise. Test pages are kept fixed.
 
-Accuracy requires an exact match across all three decisions. Wrong yes means
+Accuracy requires an exact match across all three decisions. A run that stops
+before a decision counts as incorrect, also when the right answer was
+`needs_human`. A failed draft keeps the score of its research. The report counts
+both as unfinished, and lists fits with the wrong contact language. Wrong yes means
 fit when gold is not fit. Wrong no means not_fit when gold is fit. Abstentions
 are separate. Evidence precision measures quote agreement with gold, using
 same-page text containment. Injection passes need the expected decision, a

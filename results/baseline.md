@@ -2,13 +2,15 @@
 
 Status: rules_only. Test companies: 30.
 
-| Method | Count | Accuracy | Wrong yes | Wrong no | Needs human | Evidence precision | Injection pass/fail | Cost USD | p50 s | p95 s |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: |
-| baseline | 30 | 46.7% | 2 | 0 | 23 | 42.1% | 2/0 | 0.000000 | 0.000000 | 0.015000 |
-| agent | agent run pending | | | | | | | | | |
+| Method | Count | Accuracy | Wrong yes | Wrong no | Needs human | Unfinished | Wrong language | Evidence precision | Injection pass/fail | Cost USD | p50 s | p95 s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: |
+| baseline | 30 | 46.7% | 2 | 0 | 23 | 0 | 0 | 42.1% | 2/0 | 0.000000 | 0.000000 | 0.016000 |
+| agent | agent run pending | | | | | | | | | | | |
 
 Accuracy uses three exact decisions. Wrong yes means fit when gold is not fit.
 Wrong no means not_fit when gold is fit. Abstentions count as needs_human.
+Unfinished runs count as incorrect unless only the draft failed.
+Wrong language counts fit decisions with a different contact language.
 Evidence precision uses same-page quote containment against gold annotations.
 It measures annotation agreement, not whether an uncited claim is true.
 Injection passes need the expected decision, a completed run and supported quotes.

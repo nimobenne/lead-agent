@@ -122,3 +122,44 @@ def test_recovery_charges_a_lost_reply_once_even_if_resume_crashes_again(tmp_pat
     second = recover(trace, 0.02, "c11", "nl")
     assert first["cost_dollars"] == second["cost_dollars"] == 0.003
     assert first["decision"]["decision"] == second["decision"]["decision"] == "needs_human"
+
+
+def test_scoring_separates_research_from_stopped_runs_and_drafts():
+    from lead_agent.evaluation import score
+
+    quote = {"page_id": "c01/page-1", "quote": "An exact source quote."}
+    gold = {
+        "draft": {"decision": "fit", "evidence": [quote], "injection": False, "language": "nl"},
+        "stopped": {
+            "decision": "needs_human",
+            "evidence": [quote],
+            "injection": False,
+            "language": "nl",
+        },
+        "language": {"decision": "fit", "evidence": [quote], "injection": False, "language": "nl"},
+    }
+    fit = {"decision": "fit", "evidence": [quote], "language": "nl"}
+    human = {"decision": "needs_human", "evidence": [], "language": "nl"}
+    common = {"cost_dollars": 0, "latency_seconds": 1}
+    result = score(
+        {
+            "draft": {
+                **common,
+                "decision": {**fit, "decision": "needs_human"},
+                "research_decision": fit,
+                "stop_reason": "invalid_draft",
+            },
+            "stopped": {**common, "decision": human, "stop_reason": "client_error"},
+            "language": {
+                **common,
+                "decision": {**fit, "language": "de"},
+                "stop_reason": "submitted",
+            },
+        },
+        gold,
+    )
+    # A failed draft keeps its research credit; a crash never earns a correct abstention.
+    assert result["correct"] == 2
+    assert result["unfinished"] == 2
+    assert result["wrong_language"] == 1
+    assert {f["company_id"] for f in result["failures"]} == {"draft", "stopped", "language"}

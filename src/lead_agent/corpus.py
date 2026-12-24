@@ -82,8 +82,8 @@ class Tools:
         rules = values["rules"]
         if not isinstance(rules, list) or not rules or any(r not in RULES for r in rules):
             raise ValueError("Use policy rule IDs R1 through R6")
-        if values["language"] not in LANGUAGES or values["language"] != company["language"]:
-            raise ValueError("Contact language must match the fixture contact")
+        if values["language"] not in LANGUAGES:
+            raise ValueError("Invalid contact language")
         if not isinstance(values["reason"], str) or not values["reason"].strip():
             raise ValueError("A reason is required")
         evidence = values["evidence"]

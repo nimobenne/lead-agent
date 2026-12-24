@@ -222,7 +222,7 @@ class Session:
         if any(
             part.get("type") == "refusal"
             for item in response["output"]
-            for part in item.get("content", [])
+            for part in item.get("content") or []
         ):
             self.trace["stop_reason"] = "refusal"
             return None
@@ -348,7 +348,7 @@ def run(
                     text = "".join(
                         p["text"]
                         for item in draft_response["output"]
-                        for p in item.get("content", [])
+                        for p in item.get("content") or []
                         if p["type"] == "output_text"
                     )
                     draft = json.loads(text)

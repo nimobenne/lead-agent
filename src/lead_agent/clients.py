@@ -42,7 +42,8 @@ class LiveClient:
             raise ValueError("Response has no billable usage; reserve the full request")
         return {
             "id": message.id,
-            "output": [b.model_dump(mode="json") for b in message.output],
+            # Items are sent back as input, so keep only the fields the API returned.
+            "output": [b.model_dump(mode="json", exclude_unset=True) for b in message.output],
             "status": message.status,
             "incomplete_details": (
                 message.incomplete_details.model_dump() if message.incomplete_details else None
