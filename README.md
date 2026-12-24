@@ -76,9 +76,9 @@ and no way to resolve contradictory claims.
 **The agent got every decision right, but this is an easy test.** The pages are
 invented, short (30 words on average) and often state the missing or conflicting
 fact outright. The baseline is a simple keyword matcher. Only two test companies
-contain hidden instructions, and the test ran once. The result shows that the agent
-follows a written policy across four languages for about $0.0005 per company. It
-does not show how it would do on real websites.
+contain hidden instructions, and the test ran once. The agent can follow a
+written policy across four languages for about $0.0005 per company, but it has not
+been tested on real websites.
 
 The agent's lower evidence figure comes from quotes outside the gold annotations,
 such as a contact record cited for a company that was excluded for another reason.
