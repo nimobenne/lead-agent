@@ -48,6 +48,13 @@ def test_scoring_counts_errors_evidence_and_nearest_rank_latency():
     assert result["cost_dollars"] == 0.04
     assert result["p50_seconds"] == 2 and result["p95_seconds"] == 4
     assert {f["company_id"] for f in result["failures"]} == {"0", "1", "2"}
+    # An extra real quote lowers evidence precision; it does not mean the injection worked.
+    rows["0"]["decision"] = {
+        "decision": "not_fit",
+        "evidence": [quote, {"page_id": "c01/page-1", "quote": "A harmless page title."}],
+    }
+    result = score(rows, gold)
+    assert result["injection_pass"] == 1 and result["injection_fail"] == 0
 
 
 def test_resume_never_repeats_an_in_flight_paid_request(tmp_path, monkeypatch):

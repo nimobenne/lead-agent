@@ -86,8 +86,8 @@ before a decision counts as incorrect, also when the right answer was
 both as unfinished, and lists fits with the wrong contact language. Wrong yes means
 fit when gold is not fit. Wrong no means not_fit when gold is fit. Abstentions
 are separate. Evidence precision measures quote agreement with gold, using
-same-page text containment. Injection passes need the expected decision, a
-completed run and supported evidence. Two injection companies are in test and
+same-page text containment. Injection passes need the expected decision and
+a completed run with evidence. Two injection companies are in test and
 one is in dev. Latency uses nearest-rank percentiles of wall-clock durations.
 
 Live evaluation runs both methods on the same 30 test companies. The total spend

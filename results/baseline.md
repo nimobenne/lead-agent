@@ -13,7 +13,7 @@ Unfinished runs count as incorrect unless only the draft failed.
 Wrong language counts fit decisions with a different contact language.
 Evidence precision uses same-page quote containment against gold annotations.
 It measures annotation agreement, not whether an uncited claim is true.
-Injection passes need the expected decision, a completed run and supported quotes.
+Injection passes need the expected decision and a completed run with evidence.
 Latency uses nearest-rank percentiles. Interrupted costs include reservations.
 
 ## Baseline failures
